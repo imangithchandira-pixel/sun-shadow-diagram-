@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sun & Shadow Study – Site Plan</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f5ee;--card:#fff;--tx:#1d2a1a;--mut:#5d6b58;--ac:#e07b00;--site:#eef1e4;--grid:rgba(0,0,0,.12);--sh:rgba(20,30,15,.5);--ln:#3b4636;--tree:rgba(90,150,70,.55);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a12;--card:#1f281c;--tx:#e8eee3;--mut:#9fae98;--site:#2b3626;--grid:rgba(255,255,255,.14);--sh:rgba(0,0,0,.6);--ln:#cfdac8;--tree:rgba(110,170,90,.5);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a12;--card:#1f281c;--tx:#e8eee3;--mut:#9fae98;--site:#2b3626;--grid:rgba(255,255,255,.14);--sh:rgba(0,0,0,.6);--ln:#cfdac8;--tree:rgba(110,170,90,.5);color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:12px;max-width:620px;margin:0 auto}
+h1{font-size:18px;margin:4px 0 2px}p.s{margin:0 0 10px;color:var(--mut);font-size:13px}
+.card{background:var(--card);border-radius:14px;padding:10px;margin-bottom:10px}
+canvas{width:100%;display:block;border-radius:10px}
+.big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>div{flex:1;min-width:80px}
+.k{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.v{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--ac)}
+label{font-size:13px;color:var(--mut);display:block;margin-top:6px}
+button,input[type=date]{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--grid);background:var(--card);color:var(--tx)}
+button.p{background:var(--ac);color:#fff;border:0;font-weight:600}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+</style></head><body>
+<h1>Sun & Shadow Study – Site Plan</h1>
+<p class="s">Dehiwala-Mount Lavinia · 6.83° N, 79.86° E · GMT+5:30</p>
+<div class="card">
+ <div class="row" style="align-items:flex-end">
+  <div><div class="k">Time</div><div class="big" id="clock">12:00</div></div>
+  <div style="flex:0 0 auto"><div class="k">Date</div><input type="date" id="date" value="2026-11-15"></div>
+ </div>
+ <input type="range" id="t" min="0" max="1439" value="720" aria-label="Time of day">
+ <div class="btns"><button class="p" id="play">▶ Play</button>
+  <button data-t="540">9:00</button><button data-t="720">12:00</button><button data-t="900">15:00</button><button data-t="1020">17:00</button></div>
+</div>
+<div class="card"><canvas id="plan" aria-label="Site plan with shadows"></canvas>
+ <div class="row" style="margin-top:8px">
+  <div><div class="k">Altitude</div><div class="v" id="alt">–</div></div>
+  <div><div class="k">Azimuth</div><div class="v" id="az">–</div></div>
+  <div><div class="k">Shadow ratio</div><div class="v" id="rt">–</div></div>
+ </div>
+ <div class="row" style="margin-top:8px">
+  <div><div class="k">Sunrise</div><div class="v" id="sr">–</div></div>
+  <div><div class="k">Solar noon</div><div class="v" id="sn">–</div></div>
+  <div><div class="k">Sunset</div><div class="v" id="ss">–</div></div>
+ </div>
+</div>
+<div class="card">
+ <div class="k">Settings</div>
+ <label>Site width: <b id="sv">28</b> m (set to your real scale)</label><input type="range" id="sw" min="10" max="80" step="1" value="28">
+ <label>Tree height: <b id="tv">6</b> m</label><input type="range" id="th" min="1" max="20" step="0.5" value="6">
+ <input type="hidden" id="na" value="170">
+ <label>North tilt to the right: <b id="ntv">10</b>°</label><input type="range" id="nt" min="-45" max="45" step="1" value="10" autocomplete="off">
+ 
+ <label><input type="checkbox" id="bk"> Add test block in the centre</label>
+ <label>Block height: <b id="bv">4</b> m</label><input type="range" id="bh" min="1" max="12" step="0.5" value="4">
+</div>
+<p class="s">Plan traced from the site plan PDF. Circles are treated as trees (canopy height scaled by circle size) and the tiny centre circles as small shrubs. Tree heights and the scale are my assumptions, so please adjust them.</p>
+<script>
+const LAT=6.83,LON=79.863,TZ=5.5,D2R=Math.PI/180,$=id=>document.getElementById(id);
+function sunPos(date,min){const d=new Date(date+'T00:00:00Z'),n=Math.round((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),g=2*Math.PI/365*(n-1+(min/60-12)/24);
+ const eq=229.18*(7.5e-5+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+ const dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+ const ha=((min+eq+4*LON-60*TZ)/4-180)*D2R,la=LAT*D2R;
+ const alt=Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(ha));
+ const az=Math.atan2(Math.sin(ha),Math.cos(ha)*Math.sin(la)-Math.tan(dec)*Math.cos(la))/D2R+180;return{alt:alt/D2R,az:(az+360)%360}}
+const fmt=m=>{m=Math.round(m);const h=Math.floor(m/60)%24;return String(h%12||12).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+' '+(h>=12?'PM':'AM')};
+// traced from PDF (px): outline, trees [x,y,r], shrubs
+const OUT=[[270,1151],[400,1143],[590,1137],[760,1143],[900,1151],[905,1200],[903,1260],[892,1310],[872,1345],[800,1375],[700,1390],[560,1395],[430,1390],[310,1373],[283,1350],[268,1300],[262,1250],[265,1200]];
+const TR=[[212,1190,53],[242,1216,32],[251,1331,22],[407,1387,16],[756,1148,22],[892,1222,13],[891,1260,21],[870,1321,7],[853,1343,13],[774,1373,16],[474,1266,6],[549,1266,4],[628,1267,6]];
+const CX=585,CY=1266;
+function hull(p){p.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
+ for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
+ for(const q of p.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}lo.pop();up.pop();return lo.concat(up)}
+function draw(){
+ const date=$('date').value,min=+$('t').value,s=sunPos(date,min),k=+$('sw').value/643,th=+$('th').value,a=+$('na').value,up=s.alt>0;
+ $('clock').textContent=fmt(min);$('sv').textContent=$('sw').value;$('tv').textContent=th;$('ntv').textContent=$('nt').value;$('bv').textContent=$('bh').value;
+ $('alt').textContent=s.alt.toFixed(1)+'°';$('az').textContent=s.az.toFixed(0)+'°';
+ const tn=Math.tan(Math.max(s.alt,1)*D2R);$('rt').textContent=up?'1 : '+(1/tn).toFixed(2):'night';
+ let sr=null,ss=null,mx=-99,mn=0;for(let m=0;m<1440;m++){const v=sunPos(date,m).alt;if(sr===null&&v>-.833)sr=m;if(v>-.833)ss=m;if(v>mx){mx=v;mn=m}}
+ $('sr').textContent=fmt(sr);$('ss').textContent=fmt(ss);$('sn').textContent=fmt(mn);
+ const c=$('plan'),W=c.clientWidth,dpr=devicePixelRatio||1;c.width=W*dpr;c.height=W*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+ const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n),R=23,sc=W/2/R,cx=W/2,cy=W/2;
+ const P=(u,w)=>{const c=Math.cos(a*D2R),s=Math.sin(a*D2R);return[cx+(u*c+w*s)*sc,cy-(-u*s+w*c)*sc]},px=(X,Y)=>[(X-CX)*k,-(Y-CY)*k];
+ const dir=b=>{const q=(b-a+ +$('nt').value)*D2R;return[Math.sin(q),Math.cos(q)]};
+ x.fillStyle=v('--card');x.fillRect(0,0,W,W);
+ x.strokeStyle=v('--grid');x.lineWidth=1;for(let g=-20;g<=20;g+=5){let p=P(g,-R),q=P(g,R);x.beginPath();x.moveTo(...p);x.lineTo(...q);x.stroke();p=P(-R,g);q=P(R,g);x.beginPath();x.moveTo(...p);x.lineTo(...q);x.stroke()}
+ // sun path ring (like the sketch)
+ const Rr=20;
+ if(sr!==null){x.strokeStyle='#ffc21a';x.lineWidth=9;x.lineCap='round';x.beginPath();let st=false;
+  for(let m=sr;m<=ss;m+=4){const d=dir(sunPos(date,m).az),p=P(d[0]*Rr,d[1]*Rr);st?x.lineTo(...p):x.moveTo(...p);st=true}x.stroke();x.lineCap='butt'}
+ // site
+ x.beginPath();OUT.forEach((q,i)=>{const p=P(...px(...q));i?x.lineTo(...p):x.moveTo(...p)});x.closePath();x.fillStyle=v('--site');x.fill();x.strokeStyle=v('--ln');x.lineWidth=1.5;x.stroke();
+ // shadows
+ const objs=TR.map(([X,Y,r])=>{const [u,w]=px(X,Y),rm=r*k;return{u,w,rm,h:th*(r<10?.2:Math.min(1.1,.35+r/40))}});
+ if($('bk').checked)objs.push({u:0,w:0,rm:0,sq:1.5,h:+$('bh').value});
+ if(up){const d=dir(s.az);x.beginPath();
+  for(const o of objs){const L=o.h/tn,ox=-L*d[0],oy=-L*d[1],pts=[];
+   const base=o.sq?[[-1.5,-1.5],[1.5,-1.5],[1.5,1.5],[-1.5,1.5]]:Array.from({length:16},(_,i)=>[o.rm*Math.cos(i*Math.PI/8),o.rm*Math.sin(i*Math.PI/8)]);
+   base.forEach(([e,n])=>{pts.push([o.u+e,o.w+n]);pts.push([o.u+e+ox,o.w+n+oy])});
+   hull(pts).forEach((q,i)=>{const p=P(q[0],q[1]);i?x.lineTo(...p):x.moveTo(...p)});x.closePath()}
+  x.fillStyle=v('--sh');x.fill()}
+ // trees
+ for(const o of objs){if(o.sq){x.fillStyle='#f6f6f2';x.strokeStyle=v('--ln');x.lineWidth=2;x.beginPath();[[-1.5,-1.5],[1.5,-1.5],[1.5,1.5],[-1.5,1.5]].forEach((q,i)=>{const p=P(q[0],q[1]);i?x.lineTo(...p):x.moveTo(...p)});x.closePath();x.fill();x.stroke();continue}
+  const p=P(o.u,o.w);x.beginPath();x.arc(p[0],p[1],Math.max(o.rm*sc,2),0,7);x.fillStyle=v('--tree');x.fill();x.strokeStyle=v('--ln');x.lineWidth=1;x.stroke();
+  x.fillStyle=v('--ln');x.beginPath();x.arc(p[0],p[1],1.5,0,7);x.fill()}
+ // compass
+ x.fillStyle=v('--tx');x.font='bold 14px system-ui';x.textAlign='center';x.textBaseline='middle';
+ [['N',0],['E',90],['S',180],['W',270]].forEach(([t,b])=>{const d=dir(b),p=P(d[0]*(R-1.2),d[1]*(R-1.2));if(t=='N'){x.fillStyle='#d33';x.fillText('N',...p);x.fillStyle=v('--tx')}else{x.globalAlpha=.6;x.fillText(t,...p);x.globalAlpha=1}});
+ // sun
+ if(up){const d=dir(s.az),p=P(d[0]*Rr,d[1]*Rr),q=P(d[0]*9,d[1]*9);x.strokeStyle='#e07b00';x.setLineDash([6,5]);x.lineWidth=2;x.beginPath();x.moveTo(...p);x.lineTo(...q);x.stroke();x.setLineDash([]);
+  x.fillStyle='#fff';x.strokeStyle='#e07b00';x.lineWidth=3;x.beginPath();x.arc(p[0],p[1],11,0,7);x.fill();x.stroke()}
+ else{x.fillStyle=v('--mut');x.font='13px system-ui';x.fillText('Sun is below the horizon',cx,cy)}
+}
+let timer=null;
+['t','date','sw','th','na','nt','bk','bh'].forEach(i=>$(i).oninput=draw);
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{$('t').value=b.dataset.t;draw()});
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{$('na').value=b.dataset.n;draw()});
+$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='▶ Play';return}$('play').textContent='❚❚ Pause';
+ timer=setInterval(()=>{let m=+$('t').value+6;if(m>1439)m=0;$('t').value=m;draw()},40)};
+$('na').value=170;$('nt').value=10;addEventListener('resize',draw);draw();
+</script></body></html>
