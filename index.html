@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sun & Shadow Study – Site Plan</title>
+<title>Site Study – Attidiya Wildlife Rehabilitation Centre</title>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f4f5ee;--card:#fff;--tx:#1d2a1a;--mut:#5d6b58;--ac:#e07b00;--site:#eef1e4;--grid:rgba(0,0,0,.12);--sh:rgba(20,30,15,.5);--ln:#3b4636;--tree:rgba(90,150,70,.55);color-scheme:light}
+--bg:#f4f5ee;--card:#fff;--tx:#1d2a1a;--mut:#5d6b58;--ac:#1f6f78;--site:#eef1e4;--grid:rgba(0,0,0,.12);--sh:rgba(20,30,15,.5);--ln:#3b4636;--tree:rgba(90,150,70,.55);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a12;--card:#1f281c;--tx:#e8eee3;--mut:#9fae98;--site:#2b3626;--grid:rgba(255,255,255,.14);--sh:rgba(0,0,0,.6);--ln:#cfdac8;--tree:rgba(110,170,90,.5);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#141a12;--card:#1f281c;--tx:#e8eee3;--mut:#9fae98;--site:#2b3626;--grid:rgba(255,255,255,.14);--sh:rgba(0,0,0,.6);--ln:#cfdac8;--tree:rgba(110,170,90,.5);color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0}
@@ -20,13 +20,19 @@ label{font-size:13px;color:var(--mut);display:block;margin-top:6px}
 button,input[type=date]{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--grid);background:var(--card);color:var(--tx)}
 button.p{background:var(--ac);color:#fff;border:0;font-weight:600}
 .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 10px;padding-bottom:2px}.tabs button{white-space:nowrap}
+.tab{display:none}.tab.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 4px;border-bottom:1px solid var(--grid);text-align:right}th{font-weight:600;color:var(--mut)}td:first-child,th:first-child{text-align:left}
+input[type=url]{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--grid);background:var(--card);color:var(--tx)}
 </style></head><body>
-<h1>Sun & Shadow Study – Site Plan</h1>
+<h1>Site Study – Attidiya Wildlife Rehabilitation Centre</h1>
 <p class="s">Dehiwala-Mount Lavinia · 6.83° N, 79.86° E · GMT+5:30</p>
+<div class="tabs"><button data-tab="sun" class="p">Sun &amp; Shadows</button><button data-tab="growth">Tree Growth</button><button data-tab="rain">Rain Map</button><button data-tab="wind">Wind Map</button><button data-tab="sensory">Sensory Map</button></div>
+<div id="tab-sun" class="tab on">
 <div class="card">
  <div class="row" style="align-items:flex-end">
   <div><div class="k">Time</div><div class="big" id="clock">12:00</div></div>
-  <div style="flex:0 0 auto"><div class="k">Date</div><input type="date" id="date" value="2026-11-15"></div>
+  <div style="flex:0 0 auto"><div class="k">Date</div><input type="date" id="date"></div>
  </div>
  <input type="range" id="t" min="0" max="1439" value="720" aria-label="Time of day">
  <div class="btns"><button class="p" id="play">▶ Play</button>
@@ -43,6 +49,7 @@ button.p{background:var(--ac);color:#fff;border:0;font-weight:600}
   <div><div class="k">Solar noon</div><div class="v" id="sn">–</div></div>
   <div><div class="k">Sunset</div><div class="v" id="ss">–</div></div>
  </div>
+ <div class="row" id="moonrow" style="margin-top:8px;display:none"><div><div class="k">Moon alt</div><div class="v" id="ma">–</div></div><div><div class="k">Moon az</div><div class="v" id="maz">–</div></div><div><div class="k">Phase</div><div class="v" id="mp" style="font-size:14px">–</div></div><div><div class="k">Moonrise</div><div class="v" id="mr">–</div></div><div><div class="k">Moonset</div><div class="v" id="mt">–</div></div></div>
 </div>
 <div class="card">
  <div class="k">Settings</div>
@@ -52,9 +59,43 @@ button.p{background:var(--ac);color:#fff;border:0;font-weight:600}
  <label>North tilt to the right: <b id="ntv">10</b>°</label><input type="range" id="nt" min="-45" max="45" step="1" value="10" autocomplete="off">
  
  <label><input type="checkbox" id="bk"> Add test block in the centre</label>
+ <label><input type="checkbox" id="mo"> Show the moon</label>
  <label>Block height: <b id="bv">4</b> m</label><input type="range" id="bh" min="1" max="12" step="0.5" value="4">
 </div>
+<div class="card"><div class="k" style="margin-bottom:4px">3D sun path · drag to rotate, pinch to zoom</div><div id="v3"></div><p class="s" style="margin:6px 0 0">Orange = selected day · grey = 21 Dec, 21 Mar, 21 Jun · dots = hours</p></div>
 <p class="s">Plan traced from the site plan PDF. Circles are treated as trees (canopy height scaled by circle size) and the tiny centre circles as small shrubs. Tree heights and the scale are my assumptions, so please adjust them.</p>
+</div>
+<div id="tab-growth" class="tab"><div data-tl></div>
+<div class="card"><div class="btns" style="margin:0 0 8px"><button data-gm="map" class="p">Daily shade map</button><button data-gm="time">Shadow at a time</button></div>
+<canvas id="gc"></canvas>
+<div id="gleg" class="s" style="margin:6px 0 0"><div style="height:10px;border-radius:5px;background:linear-gradient(90deg,rgb(255,206,70),rgb(30,88,70))"></div><div style="display:flex;justify-content:space-between"><span>Sunniest</span><span>Shadiest (share of daylight hours)</span></div></div>
+<div id="gtrow" style="display:none"><label>Time: <b id="gtv">02:00 PM</b></label><input type="range" id="gt" min="0" max="1439" value="840"></div></div>
+<div class="card"><div class="k" style="margin-bottom:4px">Compare timelines</div><table id="gtab"></table></div>
+<div class="card"><div class="k">Settings</div><label>Date</label><input type="date" id="gd"><label>Growth speed (slower to faster)</label><input type="range" id="gs" min="0.5" max="1.5" step="0.1" value="1">
+<p class="s" style="margin:8px 0 0">Date, site width, tree height and north tilt come from the Sun tab. Growth is an estimate: canopies widen about 50% and trees get about 70% taller over 20 years, small shrubs far less.</p></div>
+</div>
+<div id="tab-rain" class="tab"><div data-tl></div>
+<div class="card"><canvas id="rc"></canvas>
+<label>Month: <b id="rmv">Nov</b></label><input type="range" id="rm" min="0" max="11" step="1" value="10">
+<label>Wind-driven slant of the rain</label><input type="range" id="rw" min="0" max="1" step="0.1" value="0.5"><div class="btns"><button data-mplay>▶ Play months</button></div>
+<div class="s" style="margin:8px 0 0"><div style="height:10px;border-radius:5px;background:linear-gradient(90deg,rgb(205,228,246),rgb(30,90,170))"></div><div style="display:flex;justify-content:space-between"><span>Most rain reaching the ground</span><span>Least (under or behind trees)</span></div></div>
+<div id="rstat" style="margin-top:8px;font-size:14px"></div></div>
+<div class="card"><div class="k" style="margin-bottom:4px">Typical monthly rainfall, Colombo (approximate)</div><canvas id="rb"></canvas></div>
+</div>
+<div id="tab-wind" class="tab"><div data-tl></div>
+<div class="card"><canvas id="wc"></canvas>
+<label>Month: <b id="wmv">Nov</b> · Time: <b id="wtv">02:00 PM</b></label>
+<input type="range" id="wm" min="0" max="11" step="1" value="10"><input type="range" id="wt" min="0" max="1439" value="840" style="margin-top:6px">
+<div class="btns"><button data-tplay>▶ Play day</button><button data-mplay>▶ Play months</button></div>
+<div class="s" style="margin:8px 0 0"><div style="height:10px;border-radius:5px;background:linear-gradient(90deg,rgb(125,190,210),rgb(30,75,95))"></div><div style="display:flex;justify-content:space-between"><span>Windiest</span><span>Calmest (sheltered by trees)</span></div></div>
+<div id="wstat" style="margin-top:8px;font-size:14px"></div>
+<p class="s" style="margin:8px 0 0">Moving arrows show the airflow bending around the trees, pointing where the wind blows to. Wind speeds and directions are approximate typical values for Colombo (monsoon flow plus a daytime sea breeze and night land breeze), not live data.</p></div></div>
+<div id="tab-sensory" class="tab"><div data-tl></div>
+<div class="card"><div class="btns" style="margin:0 0 8px"><button data-lay="all" class="p">Senses</button><button data-lay="smell">Smell</button><button data-lay="sound">Sound</button><button data-lay="sight">Sight</button><button data-lay="touch">Textures</button><button data-lay="temp">Temperature</button></div>
+<canvas id="sc"></canvas><div id="scount" style="margin-top:8px;font-size:14px"></div><div id="spanel" style="margin-top:8px"></div>
+<div class="btns"><button id="sreset">Clear all tags</button></div>
+<p class="s" style="margin:8px 0 0">Tags are saved on this device only. Send me your tags and I will build them into the page so everyone who opens the page sees them.</p></div>
+</div>
 <script>
 const LAT=6.83,LON=79.863,TZ=5.5,D2R=Math.PI/180,$=id=>document.getElementById(id);
 function sunPos(date,min){const d=new Date(date+'T00:00:00Z'),n=Math.round((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),g=2*Math.PI/365*(n-1+(min/60-12)/24);
@@ -65,8 +106,10 @@ function sunPos(date,min){const d=new Date(date+'T00:00:00Z'),n=Math.round((d-Da
  const az=Math.atan2(Math.sin(ha),Math.cos(ha)*Math.sin(la)-Math.tan(dec)*Math.cos(la))/D2R+180;return{alt:alt/D2R,az:(az+360)%360}}
 const fmt=m=>{m=Math.round(m);const h=Math.floor(m/60)%24;return String(h%12||12).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+' '+(h>=12?'PM':'AM')};
 // traced from PDF (px): outline, trees [x,y,r], shrubs
+const S0=.4216,X0=390,Y0=1352,n2p=(X,Y)=>[585-(Y-Y0)*S0,1266+(X-X0)*S0*.925];
 const OUT=[[270,1151],[400,1143],[590,1137],[760,1143],[900,1151],[905,1200],[903,1260],[892,1310],[872,1345],[800,1375],[700,1390],[560,1395],[430,1390],[310,1373],[283,1350],[268,1300],[262,1250],[265,1200]];
-const TR=[[212,1190,53],[242,1216,32],[251,1331,22],[407,1387,16],[756,1148,22],[892,1222,13],[891,1260,21],[870,1321,7],[853,1343,13],[774,1373,16],[474,1266,6],[549,1266,4],[628,1267,6]];
+const TR=[[118,590,20],[178,592,32],[238,603,16],[448,640,18],[490,657,28],[66,740,24],[225,790,14],[380,918,32],[415,890,10],[207,1170,18],[375,1212,16],[468,1215,22],[722,1215,16],[352,1443,16],[722,1478,24],[720,1515,20],[665,808,28],[356,1585,10],[350,1640,18],[506,1638,12],[506,1702,12],[208,1572,16],[240,1698,20],[380,1762,18],[516,1853,16],[660,1788,28],[200,1903,16],[274,1933,16],[550,1995,54],[456,2020,34],[95,2110,55],[200,2100,45]].map(([X,Y,r])=>[...n2p(X,Y),r*S0]);
+function treeH(r,th){const q=r/S0;return th*(q<13?.2:Math.min(1.1,.35+q/80))}
 const CX=585,CY=1266;
 function hull(p){p.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
  for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
@@ -78,6 +121,8 @@ function draw(){
  const tn=Math.tan(Math.max(s.alt,1)*D2R);$('rt').textContent=up?'1 : '+(1/tn).toFixed(2):'night';
  let sr=null,ss=null,mx=-99,mn=0;for(let m=0;m<1440;m++){const v=sunPos(date,m).alt;if(sr===null&&v>-.833)sr=m;if(v>-.833)ss=m;if(v>mx){mx=v;mn=m}}
  $('sr').textContent=fmt(sr);$('ss').textContent=fmt(ss);$('sn').textContent=fmt(mn);
+ $('moonrow').style.display=$('mo').checked?'flex':'none';
+ if($('mo').checked){const m0=moonPos(date,min),rs2=moonRS(date);$('ma').textContent=m0.alt.toFixed(1)+'°';$('maz').textContent=m0.az.toFixed(0)+'°';$('mp').textContent=Math.round(m0.illum*100)+'% '+(m0.wax?'waxing':'waning');$('mr').textContent=rs2[0]===null?'–':fmt(rs2[0]);$('mt').textContent=rs2[1]===null?'–':fmt(rs2[1])}
  const c=$('plan'),W=c.clientWidth,dpr=devicePixelRatio||1;c.width=W*dpr;c.height=W*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
  const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n),R=23,sc=W/2/R,cx=W/2,cy=W/2;
  const P=(u,w)=>{const c=Math.cos(a*D2R),s=Math.sin(a*D2R);return[cx+(u*c+w*s)*sc,cy-(-u*s+w*c)*sc]},px=(X,Y)=>[(X-CX)*k,-(Y-CY)*k];
@@ -91,7 +136,7 @@ function draw(){
  // site
  x.beginPath();OUT.forEach((q,i)=>{const p=P(...px(...q));i?x.lineTo(...p):x.moveTo(...p)});x.closePath();x.fillStyle=v('--site');x.fill();x.strokeStyle=v('--ln');x.lineWidth=1.5;x.stroke();
  // shadows
- const objs=TR.map(([X,Y,r])=>{const [u,w]=px(X,Y),rm=r*k;return{u,w,rm,h:th*(r<10?.2:Math.min(1.1,.35+r/40))}});
+ const objs=TR.map(([X,Y,r])=>{const [u,w]=px(X,Y),rm=r*k;return{u,w,rm,h:treeH(r,th)}});
  if($('bk').checked)objs.push({u:0,w:0,rm:0,sq:1.5,h:+$('bh').value});
  if(up){const d=dir(s.az);x.beginPath();
   for(const o of objs){const L=o.h/tn,ox=-L*d[0],oy=-L*d[1],pts=[];
@@ -110,12 +155,249 @@ function draw(){
  if(up){const d=dir(s.az),p=P(d[0]*Rr,d[1]*Rr),q=P(d[0]*9,d[1]*9);x.strokeStyle='#e07b00';x.setLineDash([6,5]);x.lineWidth=2;x.beginPath();x.moveTo(...p);x.lineTo(...q);x.stroke();x.setLineDash([]);
   x.fillStyle='#fff';x.strokeStyle='#e07b00';x.lineWidth=3;x.beginPath();x.arc(p[0],p[1],11,0,7);x.fill();x.stroke()}
  else{x.fillStyle=v('--mut');x.font='13px system-ui';x.fillText('Sun is below the horizon',cx,cy)}
+ if($('mo').checked){const mm=moonPos(date,min),Rm=Rr-3.5;x.strokeStyle='#aab4c4';x.lineWidth=2;x.setLineDash([2,5]);x.beginPath();let st3=false;for(let m=0;m<1440;m+=10){const q=moonPos(date,m);if(q.alt<=0){st3=false;continue}const d=dir(q.az),p=P(d[0]*Rm,d[1]*Rm);st3?x.lineTo(...p):x.moveTo(...p);st3=true}x.stroke();x.setLineDash([]);
+  if(mm.alt>0){const d=dir(mm.az),p=P(d[0]*Rm,d[1]*Rm);x.fillStyle='rgba(223,230,238,'+(.35+.65*mm.illum)+')';x.strokeStyle='#aab4c4';x.lineWidth=2;x.beginPath();x.arc(p[0],p[1],8,0,7);x.fill();x.stroke()}}
 }
+function moonPos(date,min){
+ const [Y,Mo,Dd]=date.split('-').map(Number),JD=(Date.UTC(Y,Mo-1,Dd)+(min-TZ*60)*6e4)/864e5+2440587.5,d=JD-2451543.5,
+  rev=x=>((x%360)+360)%360,S=x=>Math.sin(x*D2R),C=x=>Math.cos(x*D2R);
+ const Ms=rev(356.047+.9856002585*d),ws=282.9404+4.70935e-5*d,Ls=rev(Ms+ws);
+ const N=rev(125.1228-.0529538083*d),w=rev(318.0634+.1643573223*d),M=rev(115.3654+13.0649929509*d),e=.0549,a=60.2666,inc=5.1454,k=e/D2R;
+ let E=M+k*S(M)*(1+e*C(M));E=E-(E-k*S(E)-M)/(1-e*C(E));
+ const xv=a*(C(E)-e),yv=a*Math.sqrt(1-e*e)*S(E),vv=Math.atan2(yv,xv)/D2R,r0=Math.hypot(xv,yv),vw=vv+w;
+ const xh=r0*(C(N)*C(vw)-S(N)*S(vw)*C(inc)),yh=r0*(S(N)*C(vw)+C(N)*S(vw)*C(inc)),zh=r0*S(vw)*S(inc);
+ let lon=Math.atan2(yh,xh)/D2R,lat=Math.atan2(zh,Math.hypot(xh,yh))/D2R,r=r0;
+ const Lm=N+w+M,D=Lm-Ls,F=Lm-N;
+ lon+=-1.274*S(M-2*D)+.658*S(2*D)-.186*S(Ms)-.059*S(2*M-2*D)-.057*S(M-2*D+Ms)+.053*S(M+2*D)+.046*S(2*D-Ms)+.041*S(M-Ms)-.035*S(D)-.031*S(M+Ms)-.015*S(2*F-2*D)+.011*S(M-4*D);
+ lat+=-.173*S(F-2*D)-.055*S(M-F-2*D)-.046*S(M+F-2*D)+.033*S(F+2*D)+.017*S(2*M+F);
+ r+=-.58*C(M-2*D)-.46*C(2*D);
+ const ecl=23.4393-3.563e-7*d,xe=r*C(lon)*C(lat),ye=r*S(lon)*C(lat),ze=r*S(lat);
+ const yq=ye*C(ecl)-ze*S(ecl),zq=ye*S(ecl)+ze*C(ecl),ra=Math.atan2(yq,xe)/D2R,dec=Math.atan2(zq,Math.hypot(xe,yq))/D2R;
+ const ha=280.46061837+360.98564736629*(JD-2451545)+LON-ra;
+ let alt=Math.asin(S(LAT)*S(dec)+C(LAT)*C(dec)*C(ha))/D2R;alt-=Math.asin(1/r)/D2R*C(alt);
+ const az=Math.atan2(S(ha),C(ha)*S(LAT)-Math.tan(dec*D2R)*C(LAT))/D2R+180;
+ const el=lon-(Ls+1.915*S(Ms)+.02*S(2*Ms));
+ return{alt,az:rev(az),illum:(1-C(el))/2,wax:S(el)>0}}
+function moonRS(date){if(moonRS.k===date)return moonRS.v;let rs=null,st=null,pv=moonPos(date,0).alt;for(let m=2;m<1440;m+=2){const al=moonPos(date,m).alt;if(pv<=0&&al>0&&rs===null)rs=m;if(pv>0&&al<=0&&st===null)st=m;pv=al}moonRS.k=date;return moonRS.v=[rs,st]}
 let timer=null;
-['t','date','sw','th','na','nt','bk','bh'].forEach(i=>$(i).oninput=draw);
+['t','date','sw','th','na','nt','bk','bh','mo'].forEach(i=>$(i).oninput=draw);
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{$('t').value=b.dataset.t;draw()});
 document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{$('na').value=b.dataset.n;draw()});
 $('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='▶ Play';return}$('play').textContent='❚❚ Pause';
  timer=setInterval(()=>{let m=+$('t').value+6;if(m>1439)m=0;$('t').value=m;draw()},40)};
+{const td=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Colombo'}).format(new Date());$('date').value=td;$('gd').value=td}
 $('na').value=170;$('nt').value=10;addEventListener('resize',draw);draw();
-</script></body></html>
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+if(typeof THREE==='undefined'){$('v3').textContent='3D view could not load.';return}
+const host=$('v3'),R=26,V=THREE.Vector3;
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(ren.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1/.85,.1,600);
+const amb=new THREE.HemisphereLight(0xffffff,0x556655,.6);sc.add(amb);
+const sun=new THREE.DirectionalLight(0xfff2d0,1.1);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;
+const sc2=sun.shadow.camera;sc2.left=sc2.bottom=-30;sc2.right=sc2.top=30;sc2.near=1;sc2.far=200;sc.add(sun);sc.add(sun.target);
+const dyn=new THREE.Group();sc.add(dyn);
+const sunM=new THREE.Mesh(new THREE.SphereGeometry(1.5,20,16),new THREE.MeshBasicMaterial({color:0xffc21a}));sc.add(sunM);const moonM=new THREE.Mesh(new THREE.SphereGeometry(1.3,20,16),new THREE.MeshBasicMaterial({color:0xdfe6ee}));moonM.visible=false;sc.add(moonM);
+const st={th:0,ph:.62,d:78};
+function place(){cam.position.set(st.d*Math.sin(st.th)*Math.cos(st.ph),4+st.d*Math.sin(st.ph),st.d*Math.cos(st.th)*Math.cos(st.ph));cam.lookAt(0,4,0)}
+function size(){const w=host.clientWidth;ren.setSize(w,w*.85)}
+const vec=(alt,az,r)=>{const a=alt*D2R,b=az*D2R;return new V(r*Math.cos(a)*Math.sin(b),r*Math.sin(a),-r*Math.cos(a)*Math.cos(b))};
+function lab(t,col,x,y,z,s){const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d');g.font='bold 90px system-ui';g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(t,64,70);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthTest:false}));sp.position.set(x,y,z);sp.scale.set(s,s,1);return sp}
+const ln=(pts,col,op)=>new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op}));
+// static dome
+(function(){const C=0x86a37e,O=.55;
+ for(const alt of [0,30,60]){const p=[];for(let i=0;i<=72;i++)p.push(vec(alt,i*5,R));sc.add(ln(p,C,O))}
+ for(const az of [0,90]){const p=[];for(let a=-90;a<=90;a+=5)p.push(vec(Math.abs(a)>=90?0:90-Math.abs(a)===0?0:Math.max(0,90-Math.abs(a)+0),0,0));}
+ for(const az of [0,90]){const p=[];for(let a=0;a<=180;a+=5){const el=a<=90?a:180-a,b=a<=90?az:az+180;p.push(vec(el,b,R))}sc.add(ln(p,C,O))}
+ sc.add(lab('N','#e03030',0,2,-R-4,7),lab('E','#9fae98',R+4,2,0,6),lab('S','#9fae98',0,2,R+4,6),lab('W','#9fae98',-R-4,2,0,6));
+ const g=new THREE.Mesh(new THREE.CircleGeometry(R,64).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x2f3d2a}));g.position.y=-.03;g.receiveShadow=true;sc.add(g)})();
+let last='';
+function path(date,f){const p=[];for(let m=0;m<=1440;m+=5){const s=sunPos(date,m);if(s.alt>-.3)p.push(vec(Math.max(s.alt,0),s.az,R));else if(p.length&&f)break}return p}
+function build(date,k,th,T,bk,bh){
+ dyn.traverse(o=>{o.geometry&&o.geometry.dispose()});dyn.clear();
+ if($('mo').checked){let seg=[];for(let m=0;m<=1440;m+=10){const q=moonPos(date,m);if(q.alt>0)seg.push(vec(q.alt,q.az,R-1));else{if(seg.length>1)dyn.add(ln(seg,0xc8d2e0,.9));seg=[]}}if(seg.length>1)dyn.add(ln(seg,0xc8d2e0,.9))}
+ const W=(u,v)=>[u*Math.cos(T)+v*Math.sin(T),-u*Math.sin(T)+v*Math.cos(T)];
+ const pts=OUT.map(q=>W((q[0]-CX)*k,-(q[1]-CY)*k));
+ const shp=new THREE.Shape(pts.map(p=>new THREE.Vector2(p[0],p[1])));
+ const site=new THREE.Mesh(new THREE.ShapeGeometry(shp).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x5b7d4e,side:THREE.DoubleSide}));site.position.y=.01;site.receiveShadow=true;dyn.add(site);
+ const o=ln(pts.concat([pts[0]]).map(p=>new V(p[0],.06,-p[1])),0xeef3e8,1);dyn.add(o);
+ for(const [X,Y,r] of TR){const [e,n]=W((X-CX)*k,-(Y-CY)*k),rm=Math.max(r*k,.15),h=treeH(r,th);
+  const tr=new THREE.Mesh(new THREE.CylinderGeometry(.1,.14,h*.65,8),new THREE.MeshStandardMaterial({color:0x6b4a2b}));tr.position.set(e,h*.325,-n);tr.castShadow=true;dyn.add(tr);
+  const cn=new THREE.Mesh(new THREE.SphereGeometry(rm,18,12),new THREE.MeshStandardMaterial({color:0x4f9a45}));cn.scale.y=Math.max(h*.4,.15)/rm;cn.position.set(e,h*.62,-n);cn.castShadow=true;cn.receiveShadow=true;dyn.add(cn)}
+ if(bk){const b=new THREE.Mesh(new THREE.BoxGeometry(3,bh,3),new THREE.MeshStandardMaterial({color:0xf0f0ea}));b.position.y=bh/2;b.rotation.y=-T;b.castShadow=b.receiveShadow=true;dyn.add(b)}
+ for(const d of ['2026-12-21','2026-03-21','2026-06-21'])dyn.add(ln(path(d,0),0x9a8a6a,.7));
+ const p=path(date,1);if(p.length>2){dyn.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),150,.28,6),new THREE.MeshBasicMaterial({color:0xe07b00})));}
+ for(let h=5;h<=19;h++){const s=sunPos(date,h*60);if(s.alt<=0)continue;const d=new THREE.Mesh(new THREE.SphereGeometry(.5,10,8),new THREE.MeshBasicMaterial({color:0xffffff}));d.position.copy(vec(s.alt,s.az,R));dyn.add(d)}
+}
+function upd(){
+ const date=$('date').value,min=+$('t').value,k=+$('sw').value/643,th=+$('th').value,T=(+$('na').value-(+$('nt').value))*D2R,bk=$('bk').checked,bh=+$('bh').value;
+ const key=[date,k,th,T,bk,bh,$('mo').checked].join();if(key!==last){last=key;build(date,k,th,T,bk,bh)}
+ const s=sunPos(date,min),up=s.alt>0;sunM.visible=up;sun.intensity=up?1.1:0;amb.intensity=up?.6:.3;
+ if(up){const v=vec(s.alt,s.az,R);sunM.position.copy(v);sun.position.copy(vec(s.alt,s.az,90))}
+ const mn2=$('mo').checked?moonPos(date,min):null;moonM.visible=!!(mn2&&mn2.alt>0);
+ if(moonM.visible){moonM.position.copy(vec(mn2.alt,mn2.az,R-1));if(!up){sun.intensity=.35*mn2.illum;sun.position.copy(vec(mn2.alt,mn2.az,90));amb.intensity=.3+.15*mn2.illum}}
+ ren.render(sc,cam)}
+const ptr=new Map();let pd=0;const el=ren.domElement;el.style.touchAction='none';
+el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY])};
+el.onpointerup=el.onpointercancel=e=>{ptr.delete(e.pointerId);pd=0};
+el.onpointermove=e=>{if(!ptr.has(e.pointerId))return;const o=ptr.get(e.pointerId);
+ if(ptr.size==1){st.th-=(e.clientX-o[0])*.008;st.ph=Math.max(.08,Math.min(1.5,st.ph+(e.clientY-o[1])*.006))}
+ ptr.set(e.pointerId,[e.clientX,e.clientY]);
+ if(ptr.size==2){const [p,q]=[...ptr.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(pd)st.d=Math.max(30,Math.min(150,st.d*pd/d));pd=d}
+ place();ren.render(sc,cam)};
+el.onwheel=e=>{e.preventDefault();st.d=Math.max(30,Math.min(150,st.d*(1+e.deltaY*.001)));place();ren.render(sc,cam)};
+const d0=window.draw;window.draw=function(){d0();upd()};
+['t','date','sw','th','na','nt','bk','bh','mo'].forEach(i=>{const e=$(i);if(e)e.oninput=window.draw});
+addEventListener('resize',()=>{size();upd()});
+size();place();upd();
+})();
+</script><script>
+(function(){
+const $=id=>document.getElementById(id),TABS=['sun','growth','rain','wind','sensory'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],RAIN=[61,74,109,230,360,194,120,100,160,350,320,150];
+const SEN=[['smell','Smell','#5fa83a'],['sound','Sound','#b455c4'],['sight','Sight','#d6336c'],['touch','Textures','#f07a22'],['temp','Temperature','#2f8fd6']];
+let bgRain=null,bgWind=null,lastW=null,rainA=null,ptsW=[],drops=[],playY=0,playM=0,playT=0,lastT=0,aY=0,aM=0;
+let YRS=0,tab='sun',gMode='map',sel=-1,layer='all',lastB=null,tags={},mcache={};
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+try{tags=JSON.parse(LS('senseTags')||'{}')||{}}catch(e){tags={}}
+Object.keys(tags).forEach(k=>{tags[k]=(tags[k]||[]).filter(t=>SEN.some(s=>s[0]==t))});
+const PRE={28:['sound','smell'],29:['sound','smell'],30:['sound','sight','touch'],31:['sound','touch'],3:['smell'],4:['smell','touch'],1:['sound','temp'],24:['smell'],25:['temp'],15:['smell']};
+if(!LS('senseTags')){Object.keys(PRE).forEach(k=>{tags[k]=PRE[k]})}
+const rot=(u,w,a)=>{const c=Math.cos(a*D2R),s=Math.sin(a*D2R);return[u*c+w*s,-u*s+w*c]};
+const dirv=(b,g)=>{const q=(b-g.a+g.nt)*D2R;return[Math.sin(q),Math.cos(q)]};
+function G(){const k=+$('sw').value/643,th=+$('th').value,f=Math.max(.2,+$('gs').value),G1=1-Math.exp(-YRS/10),H1=1-Math.exp(-YRS/8);
+ const trees=TR.map(([X,Y,r],i)=>{const shr=r/S0<13,cm=shr?1+.2*G1*f:1+.6*G1*f,hm=shr?1+.2*H1*f:1+.8*H1*f;return{i,u:(X-CX)*k,w:-(Y-CY)*k,rm:Math.max(r*k*cm,.15),h:treeH(r,th)*hm,shr}});
+ return{k,a:+$('na').value,nt:+$('nt').value,poly:OUT.map(q=>[(q[0]-CX)*k,-(q[1]-CY)*k]),trees}}
+function circ(u,w,r,n){const p=[];for(let i=0;i<n;i++){const t=i*2*Math.PI/n;p.push([u+r*Math.cos(t),w+r*Math.sin(t)])}return p}
+function shadowPoly(t,alt,az,g){const L=t.h/Math.tan(Math.max(alt,1)*D2R),d=dirv(az,g),c=circ(t.u,t.w,t.rm,12);return hull(c.concat(c.map(p=>[p[0]-L*d[0],p[1]-L*d[1]])))}
+function inConv(p,h){for(let i=0;i<h.length;i++){const a=h[i],b=h[(i+1)%h.length];if((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])<0)return false}return true}
+function inPoly(p,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>p[1])!=(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function cells(g){const xs=g.poly.map(p=>p[0]),ys=g.poly.map(p=>p[1]),s=Math.max(.6,+$('sw').value/28),o=[];
+ for(let u=Math.min(...xs)+s/2;u<Math.max(...xs);u+=s)for(let w=Math.min(...ys)+s/2;w<Math.max(...ys);w+=s)if(inPoly([u,w],g.poly))o.push({u,w,s});return o}
+function daily(g,date,cl){const sh=new Array(cl.length).fill(0);let n=0;
+ for(let m=0;m<1440;m+=30){const s=sunPos(date,m);if(s.alt<8)continue;n++;const hs=g.trees.map(t=>shadowPoly(t,s.alt,s.az,g));
+  cl.forEach((c,i)=>{for(const h of hs)if(inConv([c.u,c.w],h)){sh[i]++;break}})}
+ return sh.map(v=>n?v/n:0)}
+const covered=(g,cl)=>cl.map(c=>g.trees.some(t=>Math.hypot(c.u-t.u,c.w-t.w)<=t.rm));
+function cvs(id,ratio){const c=$(id),W=c.clientWidth,d=devicePixelRatio||1;c.width=W*d;c.height=W*ratio*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return[x,W,W*ratio]}
+function base0(id,g,ratio){const[x,W,H]=cvs(id,ratio),R=.6*(+$("sw").value),sc=W/2/R,cx=W/2,cy=H/2,cs=getComputedStyle(document.documentElement);
+ const P=(u,w)=>{const[a,b]=rot(u,w,g.a);return[cx+a*sc,cy-b*sc]};x.fillStyle=cs.getPropertyValue('--card');x.fillRect(0,0,W,H);
+ return{x,W,H,P,sc,v:n=>cs.getPropertyValue(n)}}
+function path(B,pts){B.x.beginPath();pts.forEach((q,i)=>{const p=B.P(q[0],q[1]);i?B.x.lineTo(...p):B.x.moveTo(...p)});B.x.closePath()}
+function site(B,g,fill){path(B,g.poly);if(fill){B.x.fillStyle=B.v('--site');B.x.fill()}B.x.strokeStyle=B.v('--ln');B.x.lineWidth=1.8;B.x.stroke()}
+function cellFill(B,c,col){const h=c.s/2;path(B,[[c.u-h,c.w-h],[c.u+h,c.w-h],[c.u+h,c.w+h],[c.u-h,c.w+h]]);B.x.fillStyle=col;B.x.fill();B.x.strokeStyle=col;B.x.lineWidth=.6;B.x.stroke()}
+function trees(B,g,fn){const x=B.x;g.trees.forEach(t=>{const p=B.P(t.u,t.w);x.beginPath();x.arc(p[0],p[1],Math.max(t.rm*B.sc,2),0,7);x.fillStyle=fn?fn(t):B.v('--tree');x.fill();x.strokeStyle=B.v('--ln');x.lineWidth=1;x.stroke()})}
+function compass(B,g){const x=B.x,rr=(B.H/2-12)/B.sc;x.font='bold 13px system-ui';x.textAlign='center';x.textBaseline='middle';
+ [['N',0],['E',90],['S',180],['W',270]].forEach(([t,b])=>{const d=dirv(b,g),p=B.P(d[0]*rr,d[1]*rr);x.fillStyle=t=='N'?'#d33':B.v('--mut');x.fillText(t,...p)})}
+const heat=f=>{f=Math.min(1,f);const a=[255,206,70],b=[30,88,70];return'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*f)).join(',')+')'};
+const wet=f=>{const t=Math.max(0,Math.min(1,(1-f)/.5)),a=[205,228,246],b=[30,90,170];return'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')'};
+function metrics(y){const key=[y,$('date').value,$('sw').value,$('th').value,$('gs').value,$('na').value,$('nt').value].join();if(mcache[key])return mcache[key];
+ const old=YRS;YRS=y;const g=G();YRS=old;const cl=cells(g),d=daily(g,$('date').value,cl),cv=covered(g,cl);
+ return mcache[key]={cov:cv.filter(Boolean).length/cl.length,avg:d.reduce((a,b)=>a+b,0)/cl.length,h:Math.max(...g.trees.map(t=>t.h)),r:Math.max(...g.trees.map(t=>t.rm))}}
+function rGrowth(){const g=G(),date=$('date').value,B=base0('gc',g,.8),x=B.x,cl=cells(g);site(B,g,1);
+ $('gleg').style.display=gMode=='map'?'block':'none';$('gtrow').style.display=gMode=='map'?'none':'block';
+ document.querySelectorAll('[data-gm]').forEach(b=>b.classList.toggle('p',b.dataset.gm==gMode));
+ if(gMode=='map'){const d=daily(g,date,cl);cl.forEach((c,i)=>cellFill(B,c,heat(d[i]*1.4)));site(B,g,0)}
+ else{const min=+$('gt').value,s=sunPos(date,min);$('gtv').textContent=fmt(min);if(s.alt>0){x.beginPath();g.trees.forEach(t=>{shadowPoly(t,s.alt,s.az,g).forEach((q,i)=>{const p=B.P(q[0],q[1]);i?x.lineTo(...p):x.moveTo(...p)});x.closePath()});x.fillStyle=B.v('--sh');x.fill()}}
+ trees(B,g);compass(B,g);
+ $('gtab').innerHTML='<tr><th></th><th>Canopy cover</th><th>Avg daily shade</th><th>Tallest</th><th>Widest canopy</th></tr>'+[[0,'Today'],[5,'+5 years'],[20,'+20 years']].map(([y,n])=>{const m=metrics(y);return'<tr'+(y==YRS?' style="font-weight:700;color:var(--ac)"':'')+'><td>'+n+'</td><td>'+Math.round(m.cov*100)+'%</td><td>'+Math.round(m.avg*100)+'%</td><td>'+m.h.toFixed(1)+' m</td><td>'+(m.r*2).toFixed(1)+' m</td></tr>'}).join('')}
+const bname=b=>['N','NE','E','SE','S','SW','W','NW'][Math.round(b/45)%8];
+const rainB=mi=>[4,5,6,7,8].includes(mi)?225:[11,0,1].includes(mi)?45:270;
+function rRain(){const g=G(),mi=+$('rm').value,Rm=RAIN[mi],b=rainB(mi),rw=+$('rw').value,alt=90-35*rw,B=base0('rc',g,.8),x=B.x,cl=cells(g);
+ $('rmv').textContent=MON[mi]+' · '+Rm+' mm';site(B,g,1);
+ const hs=g.trees.map(t=>shadowPoly(t,alt,b,g)),cv=covered(g,cl);let tot=0;
+ cl.forEach((c,i)=>{let f=1;if(cv[i])f*=.7;else if(hs.some(h=>inConv([c.u,c.w],h)))f*=.8;tot+=f;cellFill(B,c,wet(f))});
+ site(B,g,0);trees(B,g,()=>'rgba(70,130,60,.35)');compass(B,g);{const q=dirv(b,g),L=.35+.65*Rm/370;arrows(B,g,(u,w)=>{const k=g.trees.some(t=>Math.hypot(u-t.u,w-t.w)<=t.rm)?.6:1,m=L*k*(.3+.5*rw);return[-q[0]*m,-q[1]*m]},'#2a6fc0')}
+ const d=dirv(b,g),rr=(B.H/2-30)/B.sc;x.strokeStyle='#2a6fc0';x.fillStyle='#2a6fc0';x.lineWidth=3;
+ for(let o=-1;o<=1;o++){const pe=[-d[1]*o*rr*.5,d[0]*o*rr*.5],p0=B.P(d[0]*rr+pe[0],d[1]*rr+pe[1]),p1=B.P(d[0]*rr*.72+pe[0],d[1]*rr*.72+pe[1]),an=Math.atan2(p1[1]-p0[1],p1[0]-p0[0]);
+  x.beginPath();x.moveTo(...p0);x.lineTo(...p1);x.stroke();x.beginPath();x.moveTo(...p1);x.lineTo(p1[0]-9*Math.cos(an-.5),p1[1]-9*Math.sin(an-.5));x.lineTo(p1[0]-9*Math.cos(an+.5),p1[1]-9*Math.sin(an+.5));x.closePath();x.fill()}
+ const avg=tot/cl.length;$('rstat').innerHTML='Rain direction: <b>from '+bname(b)+'</b> ('+(b==225?'south-west monsoon':b==45?'north-east monsoon':'inter-monsoon, variable')+')<br>Reaching the ground on average: <b>'+Math.round(Rm*avg)+' mm</b> of '+Rm+' mm · held back by trees: <b>'+Math.round((1-avg)*100)+'%</b>';
+ const[x2,W2,H2]=cvs('rb',.32),bw=W2/12,cs=getComputedStyle(document.documentElement);RAIN.forEach((v,i)=>{const h=(H2-18)*v/370;x2.fillStyle=i==mi?'#2a6fc0':'rgba(42,111,192,.35)';x2.fillRect(i*bw+3,H2-14-h,bw-6,h);x2.fillStyle=cs.getPropertyValue('--mut');x2.font='10px system-ui';x2.textAlign='center';x2.fillText(MON[i][0],i*bw+bw/2,H2-3)});bgRain=snap('rc');const fi=dirv(b,g),sv=rot(-fi[0],-fi[1],g.a);rainA={dx:sv[0],dy:-sv[1],W:B.W,H:B.H,n:Math.round(30+Rm/3)}}
+
+const ZN={
+ smell:[['s',-14,4.2,-7.5,3.6,1.3],['s',-13.4,3,-13.2,-0.8,1.2],['s',-13.6,-2,-8.5,-4,1.1],['s',-4,1.4,4.6,.9,1.3,'#3d8a2e'],['s',5.4,4,12,3.6,1.1],['s',12.6,2.6,12.8,-2.6,1.3,'#4f9a2e'],['s',-1.5,-4.8,3.5,-4.8,.9],['s',6.6,-4.6,10.3,-4.2,.9],['s',12.8,3.4,15.6,2.2,1.9,'#7a4e32']],
+ sound:[['r',-14.5,4.4,4.5],['r',-13.5,-.8,3.2],['r',12,5.6,2.2],['r',-5.8,-5.8,2.2]],
+ sight:[['s',-13,5,8.5,4.8,1.2],['s',-14,-.5,-13.6,-4,.4],['s',13.5,-1.5,11,-4,.4]],
+ touch:[['s',-9,4.8,14,4.6,1.3],['s',-16,.6,-11,.2,1.1],['s',-14,-4.8,-10,-4.4,.8]],
+ temp:[['b',-1,1.5,7,'#f2c400'],['b',11,1.5,5,'#6ab0e8'],['b',-11,-.5,4,'#6ab0e8'],['w',-7,-4.6,6.5,-4.8,1.2]]
+};
+function zones(B,x,lay){
+ const keys=lay?[lay[0]]:['smell','sound','sight','touch','temp'];
+ keys.forEach(k=>{const c=SEN.find(q=>q[0]==k)[2];
+  x.save();x.globalAlpha=lay?.5:.4;
+  (ZN[k]||[]).forEach(z=>{const col=z[6]||c;
+   if(z[0]=='r'){const p=B.P(z[1],z[2]);x.strokeStyle=col;x.lineWidth=1.6;for(let i=1;i<=4;i++){x.beginPath();x.arc(p[0],p[1],z[3]*B.sc*i/4,0,7);x.stroke()}}
+   else if(z[0]=='b'){const p=B.P(z[1],z[2]),R=z[3]*B.sc,gr=x.createRadialGradient(p[0],p[1],0,p[0],p[1],R);gr.addColorStop(0,z[4]||col);gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.beginPath();x.arc(p[0],p[1],R,0,7);x.fill()}
+   else{const a=B.P(z[1],z[2]),b=B.P(z[3],z[4]);x.strokeStyle=col;x.lineCap='round';x.lineWidth=Math.max(3,(z[5]||1)*B.sc);x.setLineDash(z[0]=='w'?[]:[2,5]);if(z[0]=='w'){x.lineWidth=Math.max(3,z[5]*B.sc*.6);x.strokeStyle='#2f8fd6'}x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke();x.setLineDash([])}});
+  x.restore()})}
+function rSense(){const g=G(),B=base0('sc',g,.8),x=B.x;lastB={P:B.P,sc:B.sc,g};site(B,g,1);
+  const lay=SEN.find(s=>s[0]==layer);zones(B,x,lay);
+ trees(B,g,t=>{const tg=tags[t.i]||[];if(lay)return tg.includes(layer)?lay[2]:'rgba(150,150,150,.25)';return B.v('--tree')});
+ g.trees.forEach(t=>{const p=B.P(t.u,t.w),tg=tags[t.i]||[],r=Math.max(t.rm*B.sc,6);
+  if(!lay)tg.forEach((s,j)=>{x.beginPath();x.arc(p[0]-(tg.length-1)*4+j*8,p[1]+r+5,3.2,0,7);x.fillStyle=SEN.find(q=>q[0]==s)[2];x.fill()});
+  if(t.i==sel){x.beginPath();x.arc(p[0],p[1],r+3,0,7);x.strokeStyle='#e07b00';x.lineWidth=3;x.stroke()}
+  x.fillStyle=B.v('--tx');x.font='bold 10px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(t.i+1,p[0],p[1])});
+ compass(B,g);
+ document.querySelectorAll('[data-lay]').forEach(b=>b.classList.toggle('p',b.dataset.lay==layer));
+ $('scount').innerHTML=SEN.map(s=>'<span style="color:'+s[2]+';font-weight:700">'+s[1]+' '+Object.values(tags).filter(a=>a.includes(s[0])).length+'</span>').join(' · ');
+ $('spanel').innerHTML=sel<0?'<span class="s">Tap a tree on the map to tag what you sense there: smell, sound, sight, textures or temperature.</span>':'<div class="k">Tree '+(sel+1)+'</div><div class="btns">'+SEN.map(s=>{const on=(tags[sel]||[]).includes(s[0]);return'<button data-tag="'+s[0]+'" style="'+(on?'background:'+s[2]+';color:#fff;border:0':'')+'">'+s[1]+'</button>'}).join('')+'</div>'}
+const WS=[3.1,3.3,3.2,2.8,3.6,4.4,4.4,4.2,3.6,2.7,2.6,2.9],WB=mi=>[4,5,6,7,8].includes(mi)?230:[11,0,1].includes(mi)?40:[2,3].includes(mi)?290:280;
+function wind(mi,min){const sp=WS[mi],b=WB(mi)*D2R,sea=1.6*Math.sin(2*Math.PI*(min/60-9)/24),sb=260*D2R;
+ const E=-Math.sin(b)*sp-Math.sin(sb)*sea,N=-Math.cos(b)*sp-Math.cos(sb)*sea;return{sp:Math.hypot(E,N),from:(Math.atan2(-E,-N)/D2R+360)%360,sea,mon:sp}}
+const windcol=f=>{const t=Math.max(0,Math.min(1,(1-f)/.75)),a=[125,190,210],b=[30,75,95];return'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')'};
+function snap(id){const c=$(id),o=document.createElement('canvas');o.width=c.width;o.height=c.height;o.getContext('2d').drawImage(c,0,0);return o}
+function arrows(B,g,fn,col){return;const st=Math.max(2,+$('sw').value/7),R=.62*(+$('sw').value),x=B.x;x.strokeStyle=x.fillStyle=col;x.lineWidth=1.4;x.lineCap='round';
+ for(let u=-R;u<=R;u+=st)for(let w=-R;w<=R;w+=st){if(!inPoly([u,w],g.poly))continue;const v=fn(u,w);if(!v||Math.hypot(v[0],v[1])<.02)continue;const p0=B.P(u-v[0]*st*.4,w-v[1]*st*.4),p1=B.P(u+v[0]*st*.4,w+v[1]*st*.4),an=Math.atan2(p1[1]-p0[1],p1[0]-p0[0]);x.beginPath();x.moveTo(...p0);x.lineTo(...p1);x.stroke();x.beginPath();x.moveTo(...p1);x.lineTo(p1[0]-6*Math.cos(an-.45),p1[1]-6*Math.sin(an-.45));x.lineTo(p1[0]-6*Math.cos(an+.45),p1[1]-6*Math.sin(an+.45));x.closePath();x.fill()}}
+function rWind(){const g=G(),mi=+$('wm').value,min=+$('wt').value,wv=wind(mi,min),B=base0('wc',g,.8),x=B.x,cl=cells(g);
+ $('wmv').textContent=MON[mi];$('wtv').textContent=fmt(min);site(B,g,1);
+ const wk=g.trees.map(t=>shadowPoly({u:t.u,w:t.w,rm:t.rm,h:Math.max(t.h*.6,5*t.rm)},45,wv.from,g)),cv=covered(g,cl);let calm=0;
+ cl.forEach((c,i)=>{let f=1;if(cv[i])f*=.45;else if(wk.some(h=>inConv([c.u,c.w],h)))f*=.65;if(f<.7)calm++;cellFill(B,c,windcol(f))});
+ site(B,g,0);trees(B,g,()=>'rgba(70,130,60,.35)');compass(B,g);{const q=dirv(wv.from,g);arrows(B,g,(u,w)=>{let vx=-q[0]*wv.sp,vy=-q[1]*wv.sp,k=1;for(const t of g.trees){const dx=u-t.u,dy=w-t.w,ds=Math.hypot(dx,dy)||.01,r=t.rm*1.8;if(ds<r){const z=1-ds/r;k*=1-.6*z;vx+=dx/ds*wv.sp*.9*z;vy+=dy/ds*wv.sp*.9*z}}return[vx*k/(wv.sp*1.6),vy*k/(wv.sp*1.6)]},B.v('--ln'))}
+ const fl=dirv(wv.from,g);lastW={P:B.P,g,flow:[-fl[0]*wv.sp,-fl[1]*wv.sp],sp:wv.sp,R:.62*(+$('sw').value)};
+ $('wstat').innerHTML='Wind from <b>'+bname(wv.from)+'</b> at <b>'+wv.sp.toFixed(1)+' m/s</b> · '+(wv.sea>.5?'daytime sea breeze':wv.sea<-.5?'night land breeze':'light breeze')+' on top of the '+(WB(mi)==230?'south-west monsoon':WB(mi)==40?'north-east monsoon':'variable inter-monsoon')+' flow ('+WS[mi]+' m/s)<br>Sheltered, calmer area: <b>'+Math.round(calm/cl.length*100)+'%</b> of the site';
+ bgWind=snap('wc');if(!ptsW.length)for(let i=0;i<320;i++){const a=Math.random()*6.28,r=Math.sqrt(Math.random())*lastW.R;ptsW.push({u:Math.cos(a)*r,w:Math.sin(a)*r})}}
+function animWind(dt){const L=lastW;if(!L||!bgWind)return;const c=$('wc'),x=c.getContext('2d'),d=devicePixelRatio||1;x.setTransform(1,0,0,1,0,0);x.drawImage(bgWind,0,0);x.setTransform(d,0,0,d,0,0);
+ x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=1.5;x.lineCap='round';x.beginPath();
+ for(const p of ptsW){let vx=L.flow[0],vy=L.flow[1],k=1;
+  for(const t of L.g.trees){const dx=p.u-t.u,dy=p.w-t.w,ds=Math.hypot(dx,dy)||.01,r=t.rm*1.8;if(ds<r){const q=1-ds/r;k*=1-.6*q;vx+=dx/ds*L.sp*.9*q;vy+=dy/ds*L.sp*.9*q}}
+  p.u+=vx*k*dt*3;p.w+=vy*k*dt*3;
+  if(Math.hypot(p.u,p.w)>L.R){const a=Math.atan2(-L.flow[1],-L.flow[0])+(Math.random()-.5)*2.6;p.u=Math.cos(a)*L.R*.97;p.w=Math.sin(a)*L.R*.97}
+  const a=L.P(p.u,p.w),b=L.P(p.u-L.flow[0]*.45*k,p.w-L.flow[1]*.45*k);x.moveTo(...b);x.lineTo(...a);const an=Math.atan2(a[1]-b[1],a[0]-b[0]);x.moveTo(a[0]-5*Math.cos(an-.5),a[1]-5*Math.sin(an-.5));x.lineTo(...a);x.lineTo(a[0]-5*Math.cos(an+.5),a[1]-5*Math.sin(an+.5))}
+ x.stroke()}
+function animRain(dt){const A=rainA;if(!A||!bgRain)return;const c=$('rc'),x=c.getContext('2d'),d=devicePixelRatio||1;
+ while(drops.length<A.n)drops.push({x:Math.random()*A.W,y:Math.random()*A.H});drops.length=A.n;
+ x.setTransform(1,0,0,1,0,0);x.drawImage(bgRain,0,0);x.setTransform(d,0,0,d,0,0);x.strokeStyle='rgba(42,111,192,.75)';x.lineWidth=1.6;x.lineCap='round';x.beginPath();
+ for(const p of drops){p.x+=A.dx*dt*190;p.y+=A.dy*dt*190;if(p.x<0)p.x+=A.W;if(p.x>A.W)p.x-=A.W;if(p.y<0)p.y+=A.H;if(p.y>A.H)p.y-=A.H;x.moveTo(p.x,p.y);x.lineTo(p.x-A.dx*12,p.y-A.dy*12)}x.stroke()}
+function syncPlay(){document.querySelectorAll('[data-play]').forEach(b=>b.textContent=playY?'❚❚ Pause':'▶ Play years');document.querySelectorAll('[data-mplay]').forEach(b=>b.textContent=playM?'❚❚ Pause':'▶ Play months');document.querySelectorAll('[data-tplay]').forEach(b=>b.textContent=playT?'❚❚ Pause':'▶ Play day')}
+function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.05,(ts-lastT)/1000||.016);lastT=ts;if(tab=='sun')return;
+ if(playY){aY+=dt;if(aY>.55){aY=0;setY(YRS>=20?0:Math.round(YRS)+1)}}
+ if(playM&&(tab=='rain'||tab=='wind')){aM+=dt;if(aM>.9){aM=0;const id=tab=='rain'?'rm':'wm';$(id).value=(+$(id).value+1)%12;renderActive()}}
+ if(playT&&tab=='wind')$('wt').value=(+$('wt').value+dt*170)%1440,rWind();
+ if(tab=='rain')animRain(dt);else if(tab=='wind')animWind(dt)}
+const R={growth:rGrowth,rain:rRain,wind:rWind,sensory:rSense};
+function renderActive(){if(R[tab])R[tab]()}
+function show(t){if(!TABS.includes(t))t='sun';tab=t;TABS.forEach(n=>{$('tab-'+n).classList.toggle('on',n==t);document.querySelector('[data-tab="'+n+'"]').classList.toggle('p',n==t)});
+ try{history.replaceState(null,'','#'+t)}catch(e){}
+ if(t=='sun')dispatchEvent(new Event('resize'));else{$('gd').value=$('date').value;renderActive()}}
+function setY(y){YRS=y;document.querySelectorAll('[data-yrs]').forEach(e=>e.value=y);document.querySelectorAll('[data-yl]').forEach(e=>e.textContent=y==0?'Today':'+'+Math.round(y)+' years');renderActive()}
+const TL='<div class="card"><div class="k">Timeline</div><div class="big" data-yl>Today</div><input type="range" min="0" max="20" step="1" value="0" data-yrs aria-label="Years from now"><div class="btns"><button data-y="0">Today</button><button data-y="5">+5 years</button><button data-y="20">+20 years</button><button data-play>▶ Play years</button></div></div>';
+document.querySelectorAll('[data-tl]').forEach(e=>e.innerHTML=TL);
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.tab)show(t.dataset.tab);else if(t.dataset.y!==undefined)setY(+t.dataset.y);else if(t.dataset.gm){gMode=t.dataset.gm;rGrowth()}
+ else if(t.dataset.lay){layer=t.dataset.lay;rSense()}
+ else if(t.dataset.tag&&sel>=0){const a=tags[sel]||[],i=a.indexOf(t.dataset.tag);i<0?a.push(t.dataset.tag):a.splice(i,1);tags[sel]=a;LS('senseTags',JSON.stringify(tags));rSense()}
+ else if(t.dataset.play!==undefined){playY=!playY;syncPlay()}else if(t.dataset.mplay!==undefined){playM=!playM;syncPlay()}else if(t.dataset.tplay!==undefined){playT=!playT;syncPlay()}
+ else if(t.id=='sreset'){tags={};sel=-1;LS('senseTags','{}');rSense()}});
+document.addEventListener('input',e=>{if(e.target.matches('[data-yrs]'))setY(+e.target.value);else if(['gs','gt','rm','rw','wm','wt'].includes(e.target.id)){if(e.target.id=='gs')mcache={};renderActive()}else if(e.target.id=='gd'){$('date').value=e.target.value;mcache={};rGrowth()}});
+$('sc').onclick=e=>{if(!lastB)return;const r=e.target.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;let best=-1,bd=1e9;
+ lastB.g.trees.forEach(t=>{const p=lastB.P(t.u,t.w),d=Math.hypot(p[0]-X,p[1]-Y);if(d<Math.max(t.rm*lastB.sc,8)+10&&d<bd){bd=d;best=t.i}});sel=best;rSense()};
+addEventListener('resize',()=>{if(tab!='sun')renderActive()});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+requestAnimationFrame(loop);syncPlay();
+show(TABS.includes(location.hash.slice(1))?location.hash.slice(1):'sun');
+})();
+</script>
+</body></html>
