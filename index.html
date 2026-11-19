@@ -62,6 +62,10 @@ input[type=url]{font:inherit;padding:8px;border-radius:10px;border:1px solid var
  <label><input type="checkbox" id="mo"> Show the moon</label>
  <label>Block height: <b id="bv">4</b> m</label><input type="range" id="bh" min="1" max="12" step="0.5" value="4">
 </div>
+<div class="card"><div class="k" style="margin-bottom:4px">Direct sun on the ground · hours of sun on the chosen date</div><canvas id="hm" aria-label="Heat map of direct sun hours"></canvas>
+<div style="margin-top:8px"><div style="height:10px;border-radius:5px" id="hbar"></div><div style="display:flex;justify-content:space-between" class="s"><span>0 h (shaded all day)</span><span id="hmax">– h</span></div></div>
+<div class="row" style="margin-top:8px"><div><div class="k">Average</div><div class="v" id="havg">–</div></div><div><div class="k">Sunniest spot</div><div class="v" id="hbest">–</div></div><div><div class="k">Shadiest spot</div><div class="v" id="hworst">–</div></div></div>
+<p class="s" style="margin:6px 0 0">Red = the hottest places (most hours of direct sun), blue and purple = the coolest (most shade). Trees at today's size, using the date, tree height and site width set above.</p></div>
 <div class="card"><div class="k" style="margin-bottom:4px">3D sun path · drag to rotate, pinch to zoom</div><div id="v3"></div><p class="s" style="margin:6px 0 0">Orange = selected day · grey = 21 Dec, 21 Mar, 21 Jun · dots = hours</p></div>
 <p class="s">Plan traced from the site plan PDF. Circles are treated as trees (canopy height scaled by circle size) and the tiny centre circles as small shrubs. Tree heights and the scale are my assumptions, so please adjust them.</p>
 </div>
@@ -322,7 +326,7 @@ const ZN={
  sound:[['r',-14.5,4.4,4.5],['r',-13.5,-.8,3.2],['r',12,5.6,2.2],['r',-5.8,-5.8,2.2]],
  sight:[['s',-13,5,8.5,4.8,1.2],['s',-14,-.5,-13.6,-4,.4],['s',13.5,-1.5,11,-4,.4]],
  touch:[['s',-9,4.8,14,4.6,1.3],['s',-16,.6,-11,.2,1.1],['s',-14,-4.8,-10,-4.4,.8]],
- temp:[['b',-1,1.5,7,'#f2c400'],['b',11,1.5,5,'#6ab0e8'],['b',-11,-.5,4,'#6ab0e8'],['w',-7,-4.6,6.5,-4.8,1.2]]
+ temp:[['b',-3.5,1.6,4.6,'#f2c400'],['b',2.5,1.8,4.2,'#f2c400'],['b',11,1.5,4.6,'#6ab0e8'],['b',-11.5,-.5,3.6,'#6ab0e8'],['w',-7,-4.6,6.5,-4.8,1.2]]
 };
 function zones(B,x,lay){
  const keys=lay?[lay[0]]:['smell','sound','sight','touch','temp'];
@@ -333,7 +337,7 @@ function zones(B,x,lay){
    else if(z[0]=='b'){const p=B.P(z[1],z[2]),R=z[3]*B.sc,gr=x.createRadialGradient(p[0],p[1],0,p[0],p[1],R);gr.addColorStop(0,z[4]||col);gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.beginPath();x.arc(p[0],p[1],R,0,7);x.fill()}
    else{const a=B.P(z[1],z[2]),b=B.P(z[3],z[4]);x.strokeStyle=col;x.lineCap='round';x.lineWidth=Math.max(3,(z[5]||1)*B.sc);x.setLineDash(z[0]=='w'?[]:[2,5]);if(z[0]=='w'){x.lineWidth=Math.max(3,z[5]*B.sc*.6);x.strokeStyle='#2f8fd6'}x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke();x.setLineDash([])}});
   x.restore()})}
-function rSense(){const g=G(),B=base0('sc',g,.8),x=B.x;lastB={P:B.P,sc:B.sc,g};site(B,g,1);
+function rSense(){const g0=G(),g=Object.assign({},g0,{a:0,nt:g0.nt-g0.a}),B=base0('sc',g,.6),x=B.x;lastB={P:B.P,sc:B.sc,g};site(B,g,1);
   const lay=SEN.find(s=>s[0]==layer);zones(B,x,lay);
  trees(B,g,t=>{const tg=tags[t.i]||[];if(lay)return tg.includes(layer)?lay[2]:'rgba(150,150,150,.25)';return B.v('--tree')});
  g.trees.forEach(t=>{const p=B.P(t.u,t.w),tg=tags[t.i]||[],r=Math.max(t.rm*B.sc,6);
@@ -377,6 +381,14 @@ function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.05,(ts-lastT)/1
  if(playM&&(tab=='rain'||tab=='wind')){aM+=dt;if(aM>.9){aM=0;const id=tab=='rain'?'rm':'wm';$(id).value=(+$(id).value+1)%12;renderActive()}}
  if(playT&&tab=='wind')$('wt').value=(+$('wt').value+dt*170)%1440,rWind();
  if(tab=='rain')animRain(dt);else if(tab=='wind')animWind(dt)}
+const turbo=t=>{t=Math.max(0,Math.min(1,t));const c=v=>Math.max(0,Math.min(255,Math.round(v)));
+ return'rgb('+c(34.61+t*(1172.33-t*(10793.56-t*(33300.12-t*(38394.49-t*14825.05)))))+','+c(23.31+t*(557.33+t*(1225.33-t*(3574.96-t*(1073.77+t*707.56)))))+','+c(27.2+t*(3211.1-t*(15327.97-t*(27814-t*(22569.18-t*6838.66)))))+')'};
+function rHeat(){if(!$('hm')||tab!='sun')return;const old=YRS;YRS=0;const g=G();YRS=old;const date=$('date').value,B=base0('hm',g,.8),x=B.x,cl=cells(g);
+ let n=0;for(let m=0;m<1440;m+=30)if(sunPos(date,m).alt>=8)n++;const dl=n*.5||1,sh=daily(g,date,cl),hrs=sh.map(f=>(1-f)*dl);
+ site(B,g,1);cl.forEach((c,i)=>cellFill(B,c,turbo(hrs[i]/dl)));site(B,g,0);
+ trees(B,g,()=>'rgba(235,235,235,.55)');compass(B,g);
+ $('hbar').style.background='linear-gradient(90deg,'+[0,.2,.4,.6,.8,1].map(t=>turbo(t)).join(',')+')';$('hmax').textContent=dl.toFixed(1)+' h (full sun)';
+ const av=hrs.reduce((a,b)=>a+b,0)/hrs.length;$('havg').textContent=av.toFixed(1)+' h';$('hbest').textContent=Math.max(...hrs).toFixed(1)+' h';$('hworst').textContent=Math.min(...hrs).toFixed(1)+' h'}
 const R={growth:rGrowth,rain:rRain,wind:rWind,sensory:rSense};
 function renderActive(){if(R[tab])R[tab]()}
 function show(t){if(!TABS.includes(t))t='sun';tab=t;TABS.forEach(n=>{$('tab-'+n).classList.toggle('on',n==t);document.querySelector('[data-tab="'+n+'"]').classList.toggle('p',n==t)});
@@ -394,7 +406,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 document.addEventListener('input',e=>{if(e.target.matches('[data-yrs]'))setY(+e.target.value);else if(['gs','gt','rm','rw','wm','wt'].includes(e.target.id)){if(e.target.id=='gs')mcache={};renderActive()}else if(e.target.id=='gd'){$('date').value=e.target.value;mcache={};rGrowth()}});
 $('sc').onclick=e=>{if(!lastB)return;const r=e.target.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;let best=-1,bd=1e9;
  lastB.g.trees.forEach(t=>{const p=lastB.P(t.u,t.w),d=Math.hypot(p[0]-X,p[1]-Y);if(d<Math.max(t.rm*lastB.sc,8)+10&&d<bd){bd=d;best=t.i}});sel=best;rSense()};
-addEventListener('resize',()=>{if(tab!='sun')renderActive()});
+addEventListener('resize',()=>{if(tab!='sun')renderActive();else rHeat()});
+document.addEventListener('input',e=>{if(tab=='sun'&&['date','sw','th','nt','gs'].includes(e.target.id)){mcache={};rHeat()}});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 requestAnimationFrame(loop);syncPlay();
 show(TABS.includes(location.hash.slice(1))?location.hash.slice(1):'sun');
