@@ -12,28 +12,40 @@
 --serif:"Times New Roman",Times,"Liberation Serif","Nimbus Roman",serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 *{box-sizing:border-box}html,body{margin:0}
-body{background:var(--paper);color:var(--ink);font:16px/1.45 var(--serif);padding:12px;max-width:620px;margin:0 auto}
-h1{font-size:18px;margin:4px 0 2px}p.s{margin:0 0 10px;color:var(--ink2);font-size:13px}
-.card{background:var(--paper);border-radius:14px;padding:10px;margin-bottom:10px}
-canvas,#v3{width:100%;display:block;border-radius:10px;background:var(--card)}
-#v3{overflow:hidden}
-.big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>div{flex:1;min-width:80px}
-.k{font-size:11px;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}.v{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+body{background:var(--paper);color:var(--ink);font:16px/1.45 var(--serif);padding:16px 16px 28px;max-width:620px;margin:0 auto;-webkit-text-size-adjust:100%}
+header{border-bottom:3px double var(--rule);padding:6px 0 10px;margin-bottom:2px}
+.kick{font-size:13px;font-variant:small-caps;letter-spacing:.08em;color:var(--ink2);margin:0}
+h1{font-size:27px;line-height:1.12;font-weight:normal;margin:2px 0 6px;letter-spacing:-.005em}
+header p{margin:0;font-style:italic;color:var(--ink2);font-size:14px}
+p.s,.s{color:var(--ink2);font-size:14px}p.s{margin:0 0 10px}
+.card{padding:14px 0 16px;border-bottom:1px solid var(--hair)}
+.card:last-child{border-bottom:0}
+canvas,#v3{width:100%;display:block;background:var(--card)}
+#v3{overflow:hidden;color:var(--tx)}
+.big{font-size:34px;line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
+.row{display:flex;gap:10px 8px;flex-wrap:wrap}.row>div{flex:1;min-width:80px}
+.k{font-size:14px;font-variant:small-caps;letter-spacing:.06em;color:var(--ink2)}
+.v{font-size:19px;font-variant-numeric:lining-nums tabular-nums}
+.cap{font-size:15px;font-style:italic;margin:0 0 8px}
 input[type=range]{width:100%;accent-color:var(--ink)}
-label{font-size:13px;color:var(--ink2);display:block;margin-top:6px}
-button,input[type=date]{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--hair);background:var(--paper);color:var(--ink)}
-button.p{background:var(--ink);color:var(--paper);border:0;font-weight:600}
-.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 10px;padding-bottom:2px}.tabs button{white-space:nowrap}
+label{font-size:15px;color:var(--ink);display:block;margin-top:10px}
+label b{font-weight:normal;font-variant-numeric:lining-nums}
+button,input[type=date]{font:inherit;font-size:15px;padding:7px 12px;border-radius:0;border:1px solid var(--ink);background:transparent;color:var(--ink);-webkit-appearance:none;appearance:none}
+button.p{background:var(--ink);color:var(--paper)}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+nav.tabs{display:flex;gap:18px;overflow-x:auto;margin:0 0 4px;border-bottom:1px solid var(--rule);scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{white-space:nowrap;border:0;padding:10px 0 8px;font-size:16px;background:none;color:var(--ink2);border-bottom:2px solid transparent;margin-bottom:-1px}
+nav.tabs button.p{background:none;color:var(--ink);border-bottom-color:var(--ink)}
 .tab{display:none}.tab.on{display:block}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 4px;border-bottom:1px solid var(--hair);text-align:right}th{font-weight:600;color:var(--ink2)}td:first-child,th:first-child{text-align:left}
+.legend{height:8px;border:1px solid var(--ink)}
+.sw{display:inline-block;width:9px;height:9px;margin-right:5px;vertical-align:baseline}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:lining-nums tabular-nums}td,th{padding:6px 4px;border-bottom:1px solid var(--hair);text-align:right}th{font-weight:normal;font-style:italic;color:var(--ink2)}td:first-child,th:first-child{text-align:left}
 tr.cur{font-weight:700}
-input[type=url]{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--hair);background:var(--paper);color:var(--ink)}
+.note{font-size:14px;color:var(--ink2);font-style:italic;margin:14px 0 0}
 </style></head><body>
-<h1>Site Study – Attidiya Wildlife Rehabilitation Centre</h1>
-<p class="s">Dehiwala-Mount Lavinia · 6.83° N, 79.86° E · GMT+5:30</p>
-<div class="tabs"><button data-tab="sun" class="p">Sun &amp; Shadows</button><button data-tab="growth">Tree Growth</button><button data-tab="rain">Rain Map</button><button data-tab="wind">Wind Map</button><button data-tab="sensory">Sensory Map</button></div>
+<header><p class="kick">Site study</p><h1>Attidiya Wildlife Rehabilitation Centre</h1><p>Dehiwala-Mount Lavinia · 6.83° N, 79.86° E · GMT+5:30</p></header>
+<nav class="tabs"><button data-tab="sun" class="p">Sun &amp; shadow</button><button data-tab="growth">Growth</button><button data-tab="rain">Rain</button><button data-tab="wind">Wind</button><button data-tab="sensory">Senses</button></nav>
 <div id="tab-sun" class="tab on">
 <div class="card">
  <div class="row" style="align-items:flex-end">
@@ -41,7 +53,7 @@ input[type=url]{font:inherit;padding:8px;border-radius:10px;border:1px solid var
   <div style="flex:0 0 auto"><div class="k">Date</div><input type="date" id="date"></div>
  </div>
  <input type="range" id="t" min="0" max="1439" value="720" aria-label="Time of day">
- <div class="btns"><button class="p" id="play">▶ Play</button>
+ <div class="btns"><button class="p" id="play">Play</button>
   <button data-t="540">9:00</button><button data-t="720">12:00</button><button data-t="900">15:00</button><button data-t="1020">17:00</button></div>
 </div>
 <div class="card"><canvas id="plan" aria-label="Site plan with shadows"></canvas>
@@ -68,36 +80,36 @@ input[type=url]{font:inherit;padding:8px;border-radius:10px;border:1px solid var
  <label><input type="checkbox" id="mo"> Show the moon</label>
  <label>Block height: <b id="bv">4</b> m</label><input type="range" id="bh" min="1" max="12" step="0.5" value="4">
 </div>
-<div class="card"><div class="k" style="margin-bottom:4px">Direct sun on the ground · hours of sun on the chosen date</div><canvas id="hm" aria-label="Heat map of direct sun hours"></canvas>
-<div style="margin-top:8px"><div style="height:10px;border-radius:5px" id="hbar"></div><div style="display:flex;justify-content:space-between" class="s"><span>0 h (shaded all day)</span><span id="hmax">– h</span></div></div>
+<div class="card"><p class="cap">Hours of direct sun on the ground, on the chosen date</p><canvas id="hm" aria-label="Heat map of direct sun hours"></canvas>
+<div style="margin-top:8px"><div class="legend" id="hbar"></div><div style="display:flex;justify-content:space-between" class="s"><span>0 h (shaded all day)</span><span id="hmax">– h</span></div></div>
 <div class="row" style="margin-top:8px"><div><div class="k">Average</div><div class="v" id="havg">–</div></div><div><div class="k">Sunniest spot</div><div class="v" id="hbest">–</div></div><div><div class="k">Shadiest spot</div><div class="v" id="hworst">–</div></div></div>
 <p class="s" style="margin:6px 0 0">Red = the hottest places (most hours of direct sun), blue and purple = the coolest (most shade). Trees at today's size, using the date, tree height and site width set above.</p></div>
-<div class="card"><div class="k" style="margin-bottom:4px">3D sun path · drag to rotate, pinch to zoom</div><div id="v3"></div><p class="s" style="margin:6px 0 0">Orange = selected day · grey = 21 Dec, 21 Mar, 21 Jun · dots = hours</p></div>
-<p class="s">Plan traced from the site plan PDF. Circles are treated as trees (canopy height scaled by circle size) and the tiny centre circles as small shrubs. Tree heights and the scale are my assumptions, so please adjust them.</p>
+<div class="card"><p class="cap">The sun's path in 3D. Drag to turn, pinch to zoom.</p><div id="v3"></div><p class="s" style="margin:6px 0 0">Orange = selected day · grey = 21 Dec, 21 Mar, 21 Jun · dots = hours</p></div>
+<p class="note">Plan traced from the site plan PDF. Circles are treated as trees (canopy height scaled by circle size) and the tiny centre circles as small shrubs. Tree heights and the scale are my assumptions, so please adjust them.</p>
 </div>
 <div id="tab-growth" class="tab"><div data-tl></div>
 <div class="card"><div class="btns" style="margin:0 0 8px"><button data-gm="map" class="p">Daily shade map</button><button data-gm="time">Shadow at a time</button></div>
 <canvas id="gc"></canvas>
-<div id="gleg" class="s" style="margin:6px 0 0"><div style="height:10px;border-radius:5px;background:linear-gradient(90deg,rgb(255,206,70),rgb(30,88,70))"></div><div style="display:flex;justify-content:space-between"><span>Sunniest</span><span>Shadiest (share of daylight hours)</span></div></div>
+<div id="gleg" class="s" style="margin:6px 0 0"><div class="legend" style="background:linear-gradient(90deg,rgb(255,206,70),rgb(30,88,70))"></div><div style="display:flex;justify-content:space-between"><span>Sunniest</span><span>Shadiest (share of daylight hours)</span></div></div>
 <div id="gtrow" style="display:none"><label>Time: <b id="gtv">02:00 PM</b></label><input type="range" id="gt" min="0" max="1439" value="840"></div></div>
-<div class="card"><div class="k" style="margin-bottom:4px">Compare timelines</div><table id="gtab"></table></div>
+<div class="card"><p class="cap">Today against five and twenty years on</p><table id="gtab"></table></div>
 <div class="card"><div class="k">Settings</div><label>Date</label><input type="date" id="gd"><label>Growth speed (slower to faster)</label><input type="range" id="gs" min="0.5" max="1.5" step="0.1" value="1">
 <p class="s" style="margin:8px 0 0">Date, site width, tree height and north tilt come from the Sun tab. Growth is an estimate: canopies widen about 50% and trees get about 70% taller over 20 years, small shrubs far less.</p></div>
 </div>
 <div id="tab-rain" class="tab"><div data-tl></div>
 <div class="card"><canvas id="rc"></canvas>
 <label>Month: <b id="rmv">Nov</b></label><input type="range" id="rm" min="0" max="11" step="1" value="10">
-<label>Wind-driven slant of the rain</label><input type="range" id="rw" min="0" max="1" step="0.1" value="0.5"><div class="btns"><button data-mplay>▶ Play months</button></div>
-<div class="s" style="margin:8px 0 0"><div style="height:10px;border-radius:5px;background:linear-gradient(90deg,rgb(205,228,246),rgb(30,90,170))"></div><div style="display:flex;justify-content:space-between"><span>Most rain reaching the ground</span><span>Least (under or behind trees)</span></div></div>
+<label>Wind-driven slant of the rain</label><input type="range" id="rw" min="0" max="1" step="0.1" value="0.5"><div class="btns"><button data-mplay>Play months</button></div>
+<div class="s" style="margin:8px 0 0"><div class="legend" style="background:linear-gradient(90deg,rgb(205,228,246),rgb(30,90,170))"></div><div style="display:flex;justify-content:space-between"><span>Most rain reaching the ground</span><span>Least (under or behind trees)</span></div></div>
 <div id="rstat" style="margin-top:8px;font-size:14px"></div></div>
-<div class="card"><div class="k" style="margin-bottom:4px">Typical monthly rainfall, Colombo (approximate)</div><canvas id="rb"></canvas></div>
+<div class="card"><p class="cap">Typical monthly rainfall in Colombo (approximate)</p><canvas id="rb"></canvas></div>
 </div>
 <div id="tab-wind" class="tab"><div data-tl></div>
 <div class="card"><canvas id="wc"></canvas>
 <label>Month: <b id="wmv">Nov</b> · Time: <b id="wtv">02:00 PM</b></label>
 <input type="range" id="wm" min="0" max="11" step="1" value="10"><input type="range" id="wt" min="0" max="1439" value="840" style="margin-top:6px">
-<div class="btns"><button data-tplay>▶ Play day</button><button data-mplay>▶ Play months</button></div>
-<div class="s" style="margin:8px 0 0"><div style="height:10px;border-radius:5px;background:linear-gradient(90deg,rgb(125,190,210),rgb(30,75,95))"></div><div style="display:flex;justify-content:space-between"><span>Windiest</span><span>Calmest (sheltered by trees)</span></div></div>
+<div class="btns"><button data-tplay>Play day</button><button data-mplay>Play months</button></div>
+<div class="s" style="margin:8px 0 0"><div class="legend" style="background:linear-gradient(90deg,rgb(125,190,210),rgb(30,75,95))"></div><div style="display:flex;justify-content:space-between"><span>Windiest</span><span>Calmest (sheltered by trees)</span></div></div>
 <div id="wstat" style="margin-top:8px;font-size:14px"></div>
 <p class="s" style="margin:8px 0 0">Moving arrows show the airflow bending around the trees, pointing where the wind blows to. Wind speeds and directions are approximate typical values for Colombo (monsoon flow plus a daytime sea breeze and night land breeze), not live data.</p></div></div>
 <div id="tab-sensory" class="tab"><div data-tl></div>
@@ -193,7 +205,7 @@ let timer=null;
 ['t','date','sw','th','na','nt','bk','bh','mo'].forEach(i=>$(i).oninput=draw);
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{$('t').value=b.dataset.t;draw()});
 document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{$('na').value=b.dataset.n;draw()});
-$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='▶ Play';return}$('play').textContent='❚❚ Pause';
+$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='Play';return}$('play').textContent='Pause';
  timer=setInterval(()=>{let m=+$('t').value+6;if(m>1439)m=0;$('t').value=m;draw()},40)};
 {const td=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Colombo'}).format(new Date());$('date').value=td;$('gd').value=td}
 $('na').value=170;$('nt').value=10;addEventListener('resize',draw);draw();
@@ -352,8 +364,8 @@ function rSense(){const g0=G(),g=Object.assign({},g0,{a:0,nt:g0.nt-g0.a}),B=base
   x.fillStyle=B.v('--tx');x.font='bold 10px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(t.i+1,p[0],p[1])});
  compass(B,g);
  document.querySelectorAll('[data-lay]').forEach(b=>b.classList.toggle('p',b.dataset.lay==layer));
- $('scount').innerHTML=SEN.map(s=>'<span style="color:'+s[2]+';font-weight:700">'+s[1]+' '+Object.values(tags).filter(a=>a.includes(s[0])).length+'</span>').join(' · ');
- $('spanel').innerHTML=sel<0?'<span class="s">Tap a tree on the map to tag what you sense there: smell, sound, sight, textures or temperature.</span>':'<div class="k">Tree '+(sel+1)+'</div><div class="btns">'+SEN.map(s=>{const on=(tags[sel]||[]).includes(s[0]);return'<button data-tag="'+s[0]+'" style="'+(on?'background:'+s[2]+';color:#fff;border:0':'')+'">'+s[1]+'</button>'}).join('')+'</div>'}
+ $('scount').innerHTML=SEN.map(s=>'<span><i class="sw" style="background:'+s[2]+'"></i>'+s[1]+' '+Object.values(tags).filter(a=>a.includes(s[0])).length+'</span>').join(' · ');
+ $('spanel').innerHTML=sel<0?'<span class="s">Tap a tree on the map to tag what you sense there: smell, sound, sight, textures or temperature.</span>':'<div class="k">Tree '+(sel+1)+'</div><div class="btns">'+SEN.map(s=>{const on=(tags[sel]||[]).includes(s[0]);return'<button data-tag="'+s[0]+'"'+(on?' class="p"':'')+'><i class="sw" style="background:'+s[2]+'"></i>'+s[1]+'</button>'}).join('')+'</div>'}
 const WS=[3.1,3.3,3.2,2.8,3.6,4.4,4.4,4.2,3.6,2.7,2.6,2.9],WB=mi=>[4,5,6,7,8].includes(mi)?230:[11,0,1].includes(mi)?40:[2,3].includes(mi)?290:280;
 function wind(mi,min){const sp=WS[mi],b=WB(mi)*D2R,sea=1.6*Math.sin(2*Math.PI*(min/60-9)/24),sb=260*D2R;
  const E=-Math.sin(b)*sp-Math.sin(sb)*sea,N=-Math.cos(b)*sp-Math.cos(sb)*sea;return{sp:Math.hypot(E,N),from:(Math.atan2(-E,-N)/D2R+360)%360,sea,mon:sp}}
@@ -381,7 +393,7 @@ function animRain(dt){const A=rainA;if(!A||!bgRain)return;const c=$('rc'),x=c.ge
  while(drops.length<A.n)drops.push({x:Math.random()*A.W,y:Math.random()*A.H});drops.length=A.n;
  x.setTransform(1,0,0,1,0,0);x.drawImage(bgRain,0,0);x.setTransform(d,0,0,d,0,0);x.strokeStyle='rgba(42,111,192,.75)';x.lineWidth=1.6;x.lineCap='round';x.beginPath();
  for(const p of drops){p.x+=A.dx*dt*190;p.y+=A.dy*dt*190;if(p.x<0)p.x+=A.W;if(p.x>A.W)p.x-=A.W;if(p.y<0)p.y+=A.H;if(p.y>A.H)p.y-=A.H;x.moveTo(p.x,p.y);x.lineTo(p.x-A.dx*12,p.y-A.dy*12)}x.stroke()}
-function syncPlay(){document.querySelectorAll('[data-play]').forEach(b=>b.textContent=playY?'❚❚ Pause':'▶ Play years');document.querySelectorAll('[data-mplay]').forEach(b=>b.textContent=playM?'❚❚ Pause':'▶ Play months');document.querySelectorAll('[data-tplay]').forEach(b=>b.textContent=playT?'❚❚ Pause':'▶ Play day')}
+function syncPlay(){document.querySelectorAll('[data-play]').forEach(b=>b.textContent=playY?'Pause':'Play years');document.querySelectorAll('[data-mplay]').forEach(b=>b.textContent=playM?'Pause':'Play months');document.querySelectorAll('[data-tplay]').forEach(b=>b.textContent=playT?'Pause':'Play day')}
 function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.05,(ts-lastT)/1000||.016);lastT=ts;if(tab=='sun')return;
  if(playY){aY+=dt;if(aY>.55){aY=0;setY(YRS>=20?0:Math.round(YRS)+1)}}
  if(playM&&(tab=='rain'||tab=='wind')){aM+=dt;if(aM>.9){aM=0;const id=tab=='rain'?'rm':'wm';$(id).value=(+$(id).value+1)%12;renderActive()}}
@@ -401,7 +413,7 @@ function show(t){if(!TABS.includes(t))t='sun';tab=t;TABS.forEach(n=>{$('tab-'+n)
  try{history.replaceState(null,'','#'+t)}catch(e){}
  if(t=='sun')dispatchEvent(new Event('resize'));else{$('gd').value=$('date').value;renderActive()}}
 function setY(y){YRS=y;document.querySelectorAll('[data-yrs]').forEach(e=>e.value=y);document.querySelectorAll('[data-yl]').forEach(e=>e.textContent=y==0?'Today':'+'+Math.round(y)+' years');renderActive()}
-const TL='<div class="card"><div class="k">Timeline</div><div class="big" data-yl>Today</div><input type="range" min="0" max="20" step="1" value="0" data-yrs aria-label="Years from now"><div class="btns"><button data-y="0">Today</button><button data-y="5">+5 years</button><button data-y="20">+20 years</button><button data-play>▶ Play years</button></div></div>';
+const TL='<div class="card"><div class="k">Timeline</div><div class="big" data-yl>Today</div><input type="range" min="0" max="20" step="1" value="0" data-yrs aria-label="Years from now"><div class="btns"><button data-y="0">Today</button><button data-y="5">+5 years</button><button data-y="20">+20 years</button><button data-play>Play years</button></div></div>';
 document.querySelectorAll('[data-tl]').forEach(e=>e.innerHTML=TL);
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  if(t.dataset.tab)show(t.dataset.tab);else if(t.dataset.y!==undefined)setY(+t.dataset.y);else if(t.dataset.gm){gMode=t.dataset.gm;rGrowth()}
