@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta name="theme-color" content="#f6f0e1">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Site Study – Attidiya Wildlife Rehabilitation Centre</title>
 <style>
@@ -43,6 +44,21 @@ nav.tabs button.p{background:none;color:var(--ink);border-bottom-color:var(--ink
 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:lining-nums tabular-nums}td,th{padding:6px 4px;border-bottom:1px solid var(--hair);text-align:right}th{font-weight:normal;font-style:italic;color:var(--ink2)}td:first-child,th:first-child{text-align:left}
 tr.cur{font-weight:700}
 .note{font-size:14px;color:var(--ink2);font-style:italic;margin:14px 0 0}
+/* Phone: sticky tabs, 44px touch targets, no input zoom on iOS */
+html{-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+button,label,input{touch-action:manipulation}
+button{min-height:44px}
+input[type=date]{font-size:16px;min-height:44px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);margin-left:-16px;margin-right:-16px;padding:env(safe-area-inset-top,0px) 16px 0}
+nav.tabs button{min-height:44px}
+input[type=range]{height:32px;margin:4px 0;background:transparent;-webkit-appearance:none;appearance:none}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;border:1px solid var(--ink);border-radius:50%;background:var(--paper)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:1px solid var(--ink);border-radius:50%;background:var(--paper)}
+input[type=checkbox]{width:20px;height:20px;margin:0 8px 0 0;vertical-align:-4px;accent-color:var(--ink)}
+label:has(input[type=checkbox]){display:flex;align-items:center;min-height:44px;margin-top:2px}
 </style></head><body>
 <header><p class="kick">Site study</p><h1>Attidiya Wildlife Rehabilitation Centre</h1><p>Dehiwala-Mount Lavinia · 6.83° N, 79.86° E · GMT+5:30</p></header>
 <nav class="tabs"><button data-tab="sun" class="p">Sun &amp; shadow</button><button data-tab="growth">Growth</button><button data-tab="rain">Rain</button><button data-tab="wind">Wind</button><button data-tab="sensory">Senses</button></nav>
